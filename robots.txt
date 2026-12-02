@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iamazizhaider.github.io/sitemap.xml

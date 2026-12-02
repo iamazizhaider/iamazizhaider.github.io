@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say &quot;forward&quot;: how a spoken word moves a car | Aziz Haider</title>
+<meta name="description" content="No hands, no joystick, just a word. Follow a voice command from a phone, through UART4 on a TM4C123, to four spinning wheels.">
+<link rel="canonical" href="https://iamazizhaider.github.io/blog/voice-controlled-car.html">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..750&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">AH</span><span>Aziz Haider</span></a>
+  <div class="menu">
+   <a href="../index.html#skills">Tech</a><a href="../index.html#work">Projects</a><a href="../index.html#tools">Tools</a><a href="../index.html#about">About Me</a><a href="index.html">Blog</a><a href="../index.html#newsletter">Newsletter</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+<article class="post" id="main">
+ <h1>Say &quot;forward&quot;: how a spoken word moves a car</h1>
+ <p class="byline">By <a href="../index.html#about">Aziz Haider</a></p>
+
+<p class="intro-p">Say "forward" and a car moves. No joystick, no buttons, no hands. It looks like magic for about a second, and then you start wondering what happens between your mouth and the wheels.</p>
+
+<h2>The idea</h2>
+<p>This university lab project was mainly a design question: how do you build a voice-controlled application? A car is a good test, because you can't fake the result. It either goes where you told it or it doesn't.</p>
+<p>The motivation reaches past a toy car. The same chain of listen, understand, act and stay safe sits behind anything you might want to run by voice, from lights and fans at home to a device for someone who can't easily use a switch.</p>
+
+<h2>System diagram</h2>
+<figure class="screen diagram">
+ <svg viewBox="0 0 440 620" role="img" aria-labelledby="cart">
+  <title id="cart">A phone sends your command by Bluetooth to a receiver, which hands it to the microcontroller. The microcontroller drives the motors through optocouplers and a motor driver, and a distance sensor warns it about obstacles.</title>
+  <defs><marker id="cart-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <g class="l"><path d="M130 66V100" marker-end="url(#cart-tip)"/><text x="140" y="88">Bluetooth</text><path d="M130 164V220" marker-end="url(#cart-tip)"/><text x="140" y="196">UART4</text><path d="M130 304V360" marker-end="url(#cart-tip)"/><text x="140" y="336">speed signals</text><path d="M130 424V460" marker-end="url(#cart-tip)"/><path d="M130 524V556" marker-end="url(#cart-tip)"/><path d="M298 262H224" marker-end="url(#cart-tip)"/><text x="232" y="252">distance</text></g>
+  <g class="u "><rect x="40" y="10" width="180" height="56" rx="8"/><text x="130" y="35">Your phone</text><text x="130" y="53" class="n">turns speech into text</text></g><g class="u "><rect x="40" y="102" width="180" height="62" rx="8"/><text x="130" y="130">HC-05</text><text x="130" y="148" class="n">Bluetooth receiver</text></g><g class="u mcu"><rect x="40" y="222" width="180" height="82" rx="8"/><text x="130" y="260">TM4C123</text><text x="130" y="278" class="n">the car&#39;s brain</text></g><g class="u "><rect x="300" y="222" width="124" height="82" rx="8"/><text x="362" y="260">HC-SR04</text><text x="362" y="278" class="n">distance sensor</text></g><g class="u "><rect x="40" y="362" width="180" height="62" rx="8"/><text x="130" y="390">Optocouplers</text><text x="130" y="408" class="n">protective gap</text></g><g class="u "><rect x="40" y="462" width="180" height="62" rx="8"/><text x="130" y="490">L298N</text><text x="130" y="508" class="n">motor driver</text></g><g class="u "><rect x="40" y="558" width="180" height="52" rx="8"/><text x="130" y="581">4 motors</text><text x="130" y="599" class="n">turn the wheels</text></g>
+ </svg>
+</figure>
+
+<h2>Hearing the word</h2>
+<p>The car has no ears. Your phone listens, turns your speech into written text, and sends that text over Bluetooth, the same short-range wireless that connects your earbuds. A small receiver on the car, called the HC-05, picks it up.</p>
+
+<h2>Passing the message to the brain</h2>
+<p>The car's brain is a microcontroller, a tiny computer on a single chip. This one is a TM4C123. The receiver talks to it through a UART, which is simply a way of sending letters down a wire one after another.</p>
+<p>The chip has eight of these channels. This project uses the one called UART4, connected like this:</p>
+<div class="tablewrap"><table>
+<tr><th>Chip pin</th><th>Job</th></tr>
+<tr><td>PC4</td><td>listens to the Bluetooth receiver</td></tr>
+<tr><td>PC5</td><td>talks back to it</td></tr>
+</table></div>
+<p>The brain collects the letters until it sees a <code>#</code>, which means "that's the whole message". Then it checks the word against the commands it knows.</p>
+
+<h2>Turning words into motion</h2>
+<p>How do you make a motor go slower? You switch its power on and off very fast, here a thousand times a second. If the power is on half of that time, the motor gets about half the push. This trick is called PWM.</p>
+<div class="tablewrap"><table>
+<tr><th>You say</th><th>The car does</th></tr>
+<tr><td>forward</td><td>drives forward at half power</td></tr>
+<tr><td>backward</td><td>reverses at half power</td></tr>
+<tr><td>slow down</td><td>moves at quarter power</td></tr>
+<tr><td>go fast</td><td>moves at three-quarter power</td></tr>
+<tr><td>go faster</td><td>moves at full power</td></tr>
+<tr><td>left, right</td><td>turns, then moves forward</td></tr>
+<tr><td>stop</td><td>stops</td></tr>
+</table></div>
+<p>The chip is too delicate to power motors itself, so a motor driver does the heavy lifting. Between the two sit optocouplers, which pass the signal across as light. No wire connects the two sides there, so electrical kickback from the motors can't travel straight into the brain.</p>
+
+<h2>When the car says no</h2>
+<p>Suppose you say "forward" while the car is facing a wall. It shouldn't just obey.</p>
+<p>So the car checks the road. A sensor on it sends out a click of sound too high for people to hear and waits for the echo. A quick echo means something is close. A slow one means there's room. If anything is within 5 centimetres, roughly the width of three fingers, the car stops, whatever you told it.</p>
+
+<h2>Your turn</h2>
+<p>What would you control with your voice? <a href="../index.html#connect">Tell me your idea</a>, or read the code on <a href="https://github.com/iamazizhaider/Voice-Controlled-Car">GitHub</a>.</p>
+</article>
+<footer class="foot" id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <div class="row">
+   <a href="mailto:mazizhaider@outlook.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3.2V18h18V7.2l-9 6.3zM4.2 6 12 11.5 19.8 6z"/></svg></a>
+   <a href="https://wa.me/923114654946" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+   <a href="https://www.linkedin.com/in/azizhaider/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+   <a href="https://github.com/iamazizhaider" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  </div>
+  <div class="legal"><span>© 2026 Aziz Haider</span><span><a href="../index.html">Home</a> · <a href="../blog/index.html">Blog</a></span></div>
+ </div>
+</footer>
+</body>
+</html>

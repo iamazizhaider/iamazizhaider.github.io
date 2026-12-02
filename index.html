@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aziz Haider | RISC-V Verification & Firmware Engineer</title>
+<meta name="description" content="Aziz Haider, RISC-V design verification and firmware engineer. SystemVerilog, SVA, functional coverage, HAL/BSP, Linux, Zephyr and FreeRTOS.">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://iamazizhaider.github.io/">
+<meta property="og:title" content="Aziz Haider | RISC-V Verification & Firmware Engineer">
+<meta property="og:description" content="I verify RISC-V processors and SoCs, and build the firmware that proves them.">
+<meta property="og:url" content="https://iamazizhaider.github.io/">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aziz Haider","url":"https://iamazizhaider.github.io/","image":"https://iamazizhaider.github.io/assets/aziz-haider.jpg","knowsAbout":["RISC-V","Design verification","SystemVerilog","Firmware","Linux bring-up"],"email":"mailto:mazizhaider@outlook.com","sameAs":["https://www.linkedin.com/in/azizhaider/","https://github.com/iamazizhaider"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..750&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">AH</span><span>Aziz Haider</span></a>
+  <div class="menu">
+   <a href="index.html#skills">Tech</a><a href="index.html#work">Projects</a><a href="index.html#tools">Tools</a><a href="index.html#about">About Me</a><a href="blog/index.html">Blog</a><a href="index.html#newsletter">Newsletter</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+ <div class="progress" aria-hidden="true"></div>
+</nav>
+
+<header class="hero" id="top">
+ <canvas id="field" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="intro">
+   <p class="eyebrow">Aziz Haider</p>
+   <h1><span>I verify</span> <span>RISC-V silicon,</span> <span class="hl">from RTL to OS.</span></h1>
+   <p class="lead">Testbenches, assertions and coverage on the hardware side. HAL/BSP, Linux and RTOS bring-up on the software side.</p>
+   <div class="links">
+    <a class="pill primary" href="#work">See my projects</a>
+    <a class="pill" href="#connect">Let's Connect</a>
+   </div>
+   <ul class="tracks">
+    <li class="t-dv"><a href="#skills"><b>Verification</b><span>Testbenches, assertions, coverage</span></a></li>
+    <li class="t-fw"><a href="#skills"><b>Firmware</b><span>HAL/BSP, Zephyr, FreeRTOS</span></a></li>
+    <li class="t-os"><a href="#skills"><b>OS bring-up</b><span>OpenSBI, U-Boot, Linux</span></a></li>
+   </ul>
+  </div>
+  <figure class="screen core" aria-label="Animation of an RV32 core computing a greatest common divisor">
+   <div class="scrbar"><span class="leds" aria-hidden="true"><i></i><i></i><i></i></span><span>rv32 · gcd</span><span>cycle <b id="cyc">0</b></span></div>
+   <ol id="asm">
+    <li>loop: beq  a0, a1, done</li>
+    <li>      blt  a0, a1, less</li>
+    <li>      sub  a0, a0, a1</li>
+    <li>      beq  x0, x0, loop</li>
+    <li>less: sub  a1, a1, a0</li>
+    <li>      beq  x0, x0, loop</li>
+    <li class="pc">done: sw   a0, 0(sp)</li>
+   </ol>
+   <div class="stages" aria-hidden="true"><i>Fetch</i><i>Decode</i><i>Execute</i><i>Memory</i><i>Write</i></div>
+   <div class="regs"><span>a0 <b id="a0">6</b></span><span>a1 <b id="a1">6</b></span><span id="res">gcd = 6</span></div>
+   <figcaption>Simulated in your browser. An illustration, not a hardware capture.</figcaption>
+  </figure>
+ </div>
+ <a class="down" href="#skills" aria-label="Scroll to technologies"><span aria-hidden="true">↓</span></a>
+</header>
+
+<main id="main">
+<section class="s" id="skills">
+ <div class="wrap">
+  <div class="head2">
+   <div><p class="eyebrow">01 · Technologies</p><h2>Technologies on the die</h2></div>
+   <p>Click a block to power it up. Only three fit in the budget, so a fourth sends the oldest dark.</p>
+  </div>
+  <div class="case">
+   <div class="meter">
+    <span id="read">POWER BUDGET <b id="n">1</b>/3</span>
+    <span class="cells" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button class="pill ghost dark" id="sum" type="button" aria-pressed="false">Skip to summary</button>
+    <span id="say" class="say" aria-live="polite"></span>
+   </div>
+   <div class="die">
+    <div class="block a t-dv on"><button class="head" type="button" aria-expanded="true"><b>Verification</b><small>DV unit</small></button>
+     <div class="body"><ul class="chips"><li>SystemVerilog</li><li>SVA</li><li>Functional coverage</li><li>Constrained-random</li><li>VCS</li><li>Vivado</li></ul></div></div>
+    <div class="block b t-fw"><button class="head" type="button" aria-expanded="false"><b>Firmware</b><small>HAL / BSP</small></button>
+     <div class="body"><ul class="chips"><li>C</li><li>HAL / BSP</li><li>Zephyr</li><li>FreeRTOS</li><li>SPI</li><li>UART</li><li>I2C</li><li>Interrupts</li></ul></div></div>
+    <div class="block c t-os"><button class="head" type="button" aria-expanded="false"><b>OS Bring-up</b><small>boot chain</small></button>
+     <div class="body"><ul class="chips"><li>Linux</li><li>OpenSBI</li><li>U-Boot</li><li>BusyBox</li><li>RV64</li></ul></div></div>
+    <div class="block d t-soc"><button class="head" type="button" aria-expanded="false"><b>SoC &amp; Buses</b><small>architecture</small></button>
+     <div class="body"><ul class="chips"><li>RISC-V</li><li>AXI / AHB / APB</li><li>MMU</li><li>CDC</li><li>FPGA prototyping</li></ul></div></div>
+    <div class="block e t-em"><button class="head" type="button" aria-expanded="false"><b>Embedded &amp; ML</b><small>side buses</small></button>
+     <div class="body"><ul class="chips"><li>Python</li><li>PyTorch</li><li>ESP32</li><li>STM32</li><li>Raspberry Pi</li><li>Arduino</li><li>PCB design</li></ul></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s reveal" id="work">
+ <div class="wrap">
+  <div class="head2">
+   <div><p class="eyebrow">02 · Projects</p><h2>Projects</h2></div>
+  </div>
+  <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Projects">
+  <button class="arrow prev" type="button" aria-label="Previous project">←</button>
+  <div class="slides">
+  <article class="feature slide" aria-roledescription="slide" aria-label="1 of 4">
+   <div class="ftext">
+    <p class="eyebrow">SystemVerilog · Nexys A7 Artix-7</p>
+    <h3>Single-Cycle <br>RV32 Core</h3>
+    <p>A single-cycle RISC-V processor in SystemVerilog with arithmetic, logic, shifts, word loads and stores, branches and jumps. A self-checking testbench compares it with a reference model.</p>
+    <ul class="tags"><li>R-type</li><li>I-type</li><li>S-type</li><li>B-type</li><li>J-type</li><li>Self-checking TB</li></ul>
+    <a class="pill primary" href="https://github.com/iamazizhaider/Single-Cycle-RV32-Core">View on GitHub →</a>
+   </div>
+   <figure class="screen dp">
+    <svg viewBox="0 0 480 290" role="img" aria-labelledby="dpt">
+     <title id="dpt">Diagram of a generic single-cycle datapath: PC, instruction memory, control, register file, ALU and data memory</title>
+     <g class="wires">
+      <path d="M70 145H100"/><path d="M180 145H220"/><path d="M140 100V40H220"/><path d="M310 130H340"/><path d="M310 165H340"/><path d="M390 145H410"/><path d="M470 145H474V262H265V200"/><path d="M45 170V230H90"/><path d="M90 230V245H45V170" class="ghost"/>
+     </g>
+     <g class="lit">
+      <path style="--i:0" d="M70 145H100"/><path style="--i:1" d="M180 145H220"/><path style="--i:1" d="M140 100V40H220"/><path style="--i:2" d="M310 130H340"/><path style="--i:2" d="M310 165H340"/><path style="--i:3" d="M390 145H410"/><path style="--i:4" d="M470 145H474V262H265V200"/><path style="--i:5" d="M45 170V230H90"/>
+     </g>
+     <g class="units">
+      <rect x="20" y="120" width="50" height="50" rx="6"/><rect x="100" y="100" width="80" height="90" rx="6"/><rect x="220" y="20" width="90" height="40" rx="6"/><rect x="220" y="90" width="90" height="110" rx="6"/><path d="M340 105L390 125V165L340 185V155L350 145L340 135Z"/><rect x="410" y="100" width="60" height="90" rx="6"/><rect x="90" y="218" width="40" height="24" rx="5"/>
+     </g>
+     <g class="labels">
+      <text x="45" y="149">PC</text><text x="140" y="141">IMEM</text><text x="140" y="157" class="sub">instr</text><text x="265" y="44">Control</text><text x="265" y="141">Reg</text><text x="265" y="157">File</text><text x="362" y="149">ALU</text><text x="440" y="141">DMEM</text><text x="440" y="157" class="sub">data</text><text x="110" y="234" class="sub">+4</text><text x="370" y="257" class="sub">write back</text>
+     </g>
+    </svg>
+    <figcaption>Generic single-cycle datapath. Illustration only.</figcaption>
+   </figure>
+  </article>
+  <article class="feature slide" aria-roledescription="slide" aria-label="2 of 4">
+   <div class="ftext">
+    <p class="eyebrow">Final year project · UET Lahore · 2023 to 2024</p>
+    <h3>Sun-Tracking <br>Solar Concentrator</h3>
+    <p>Dual-axis tracking with NEMA17 stepper motors, A4988 drivers and a clock-based sun tracking algorithm, plus homing for both axes. It started with custom TM4C123 drivers and moved to an ESP32 with an asynchronous web server.</p>
+    <ul class="tags"><li>TM4C123</li><li>ESP32</li><li>Stepper motors</li><li>I2C</li><li>Web server</li></ul>
+    <a class="pill primary" href="https://github.com/iamazizhaider/Solar-Concentrator-Sun-Tracker">View on GitHub →</a>
+   </div>
+   <figure class="screen dp diagram">
+ <svg viewBox="0 0 440 330" role="img" aria-labelledby="sunp">
+  <title id="sunp">A clock and a phone feed the microcontroller, which drives two stepper motors and an LCD</title>
+  <defs><marker id="sunp-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <g class="l"><path d="M110 70V96H170V122" marker-end="url(#sunp-tip)"/><path d="M330 70V96H270V122" marker-end="url(#sunp-tip)"/><path d="M170 198V226H110V250" marker-end="url(#sunp-tip)"/><path d="M270 198V226H330V250" marker-end="url(#sunp-tip)"/></g>
+  <g class="u "><rect x="20" y="10" width="180" height="60" rx="8"/><text x="110" y="37">Clock</text><text x="110" y="55" class="n">time of day</text></g><g class="u "><rect x="240" y="10" width="180" height="60" rx="8"/><text x="330" y="37">Phone</text><text x="330" y="55" class="n">over Wi-Fi</text></g><g class="u mcu"><rect x="110" y="124" width="220" height="74" rx="8"/><text x="220" y="158">Microcontroller</text><text x="220" y="176" class="n">TM4C123, ESP32</text></g><g class="u "><rect x="20" y="252" width="180" height="62" rx="8"/><text x="110" y="280">Motor 1</text><text x="110" y="298" class="n">left and right</text></g><g class="u "><rect x="240" y="252" width="180" height="62" rx="8"/><text x="330" y="280">Motor 2</text><text x="330" y="298" class="n">up and down</text></g>
+ </svg>
+</figure>
+  </article>
+  <article class="feature slide" aria-roledescription="slide" aria-label="3 of 4">
+   <div class="ftext">
+    <p class="eyebrow">Embedded C · TM4C123 · University lab project</p>
+    <h3>Smart Home <br>Automation</h3>
+    <p>A smart home model controlled from an Android phone over Bluetooth. It switches fans and lights, sets fan speed from temperature and brightness from ambient light.</p>
+    <ul class="tags"><li>UART</li><li>PWM</li><li>HC-05</li><li>LM35</li><li>LDR</li></ul>
+    <a class="pill primary" href="https://github.com/iamazizhaider/Smart-Home-Automation">View on GitHub →</a>
+   </div>
+   <figure class="screen dp">
+    <svg viewBox="0 0 480 290" role="img" aria-labelledby="sh"><title id="sh">Block diagram: phone to HC-05 Bluetooth to TM4C123, which drives an L298N with fans and LEDs and a seven segment display, and reads LM35 and LDR sensors</title><g class="wires"><path d="M90 132H128"/><path d="M204 132H242"/><path d="M244 224V204H268V184"/><path d="M344 224V204H320V184"/><path d="M346 110H365V87H384"/><path d="M346 154H365V177H384"/></g><g class="lit"><path style="--i:0" d="M90 132H128"/><path style="--i:1" d="M204 132H242"/><path style="--i:1" d="M244 224V204H268V184"/><path style="--i:1" d="M344 224V204H320V184"/><path style="--i:3" d="M346 110H365V87H384"/><path style="--i:3" d="M346 154H365V177H384"/></g><g class="units"><rect x="14" y="105" width="76" height="54" rx="6"/><rect x="128" y="105" width="76" height="54" rx="6"/><rect x="242" y="80" width="104" height="104" rx="6"/><rect x="384" y="60" width="84" height="54" rx="6"/><rect x="384" y="150" width="84" height="54" rx="6"/><rect x="206" y="224" width="76" height="40" rx="6"/><rect x="306" y="224" width="76" height="40" rx="6"/></g><g class="labels"><text x="52" y="129">Phone</text><text x="52" y="145" class="sub">Android</text><text x="166" y="129">HC-05</text><text x="166" y="145" class="sub">Bluetooth</text><text x="294" y="129">TM4C123</text><text x="294" y="145" class="sub">LaunchPad</text><text x="426" y="84">L298N</text><text x="426" y="100" class="sub">fans, LEDs</text><text x="426" y="174">7-seg</text><text x="426" y="190" class="sub">temp</text><text x="244" y="248">LM35</text><text x="344" y="248">LDR</text></g></svg>
+    <figcaption>Simplified block diagram.</figcaption>
+   </figure>
+  </article>
+  <article class="feature slide" aria-roledescription="slide" aria-label="4 of 4">
+   <div class="ftext">
+    <p class="eyebrow">Embedded C · TM4C123 · University lab project</p>
+    <h3>Voice Controlled <br>Car</h3>
+    <p>A robot car that takes voice commands from a phone over Bluetooth, drives its motors with PWM and stops for obstacles using an ultrasonic sensor.</p>
+    <ul class="tags"><li>UART</li><li>PWM</li><li>Timers</li><li>HC-05</li><li>HC-SR04</li></ul>
+    <a class="pill primary" href="https://github.com/iamazizhaider/Voice-Controlled-Car">View on GitHub →</a>
+   </div>
+   <figure class="screen dp">
+    <svg viewBox="0 0 480 290" role="img" aria-labelledby="vc"><title id="vc">Block diagram: phone to HC-05 Bluetooth to TM4C123, which drives four motors through an L298N and reads an HC-SR04 ultrasonic sensor</title><g class="wires"><path d="M90 132H128"/><path d="M204 132H242"/><path d="M294 224V184"/><path d="M346 112H384"/><path d="M346 152H384"/></g><g class="lit"><path style="--i:0" d="M90 132H128"/><path style="--i:1" d="M204 132H242"/><path style="--i:1" d="M294 224V184"/><path style="--i:3" d="M346 112H384"/><path style="--i:3" d="M346 152H384"/></g><g class="units"><rect x="14" y="105" width="76" height="54" rx="6"/><rect x="128" y="105" width="76" height="54" rx="6"/><rect x="242" y="80" width="104" height="104" rx="6"/><rect x="384" y="80" width="84" height="104" rx="6"/><rect x="242" y="224" width="104" height="40" rx="6"/></g><g class="labels"><text x="52" y="129">Phone</text><text x="52" y="145" class="sub">voice</text><text x="166" y="129">HC-05</text><text x="166" y="145" class="sub">Bluetooth</text><text x="294" y="129">TM4C123</text><text x="294" y="145" class="sub">LaunchPad</text><text x="426" y="129">L298N</text><text x="426" y="145" class="sub">4 motors</text><text x="294" y="248">HC-SR04</text></g></svg>
+    <figcaption>Simplified block diagram.</figcaption>
+   </figure>
+  </article>
+  </div>
+  <button class="arrow next" type="button" aria-label="Next project">→</button>
+  <div class="dots" aria-hidden="true"></div>
+  <p class="sr" id="slidesay" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="s reveal" id="tools">
+ <div class="wrap">
+  <div class="head2">
+   <div><p class="eyebrow">03 · Tools</p><h2>Tools</h2></div>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <p class="eyebrow">Claude skill · Browser playground</p>
+    <h3>unbot-voice</h3>
+    <p>Finds and fixes what makes writing sound like AI. Nothing you paste into the playground is uploaded.</p>
+    <p class="acts"><a href="https://iamazizhaider.github.io/unbot-voice/">Try it →</a><a href="https://github.com/iamazizhaider/unbot-voice">GitHub →</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s reveal" id="about">
+ <div class="wrap">
+  <div class="head2">
+   <div><p class="eyebrow">04 · About Me</p><h2>About Me</h2></div>
+  </div>
+  <div class="about">
+   <div class="portrait">
+    <div class="ring"><div class="frame"><img src="assets/aziz-haider.jpg" width="720" height="900" loading="lazy" alt="Portrait of Aziz Haider in a black suit and glasses"></div></div>
+   </div>
+   <div class="prose">
+    <p class="statement">I work where <em>RISC-V hardware</em> meets the software that runs on it.</p>
+    <p>I'm an Electrical Engineering graduate from UET Lahore (2020 to 2024), with a focus in computer architecture.</p>
+    <p>What drives me is verification that can be trusted: clear plans, measurable coverage and checks that hold up, including when AI tools help write them. Knowing both hardware and software helps me follow a bug from RTL to the OS, and now I'm focusing on AI accelerators and next-generation compute systems.</p>
+    <p class="label">Courses</p>
+    <ul class="courses"><li>Computer Architecture</li><li>Digital Systems Design</li><li>VLSI</li><li>Machine Learning</li><li>Microprocessor Systems</li></ul>
+    <ol class="flow" aria-label="From RTL to the operating system"><li>RTL</li><li>Testbench</li><li>Firmware</li><li>OS</li></ol>
+   </div>
+  </div>
+  <ul class="facts">
+    <li class="t-dv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Verify</h3><ul><li>SystemVerilog testbenches</li><li>Assertions</li><li>Coverage</li></ul></li>
+    <li class="t-fw"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M7 6.5a8 8 0 1 0 10 0"/></svg></span><h3>Bring up</h3><ul><li>HAL/BSP</li><li>Linux</li><li>Real-time operating systems</li></ul></li>
+    <li class="t-os"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Build</h3><ul><li>Microcontrollers</li><li>Circuit boards</li><li>Interface software</li></ul></li>
+    <li class="t-soc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><h3>Research</h3><p>At university</p><ul><li>CVA6 core reverse-engineering</li><li>Adversarial robustness in neural networks</li></ul></li>
+  </ul>
+ </div>
+</section>
+
+<section class="s reveal" id="connect">
+ <div class="wrap">
+  <div class="head2">
+   <div><p class="eyebrow">05 · Connect</p><h2>Let's Connect</h2></div>
+   <p>Say hello, ask a question or tell me what you're working on.</p>
+  </div>
+  <form class="form" id="consultform" method="post">
+   <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+   <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+   <label class="wide">What would you like to talk about?<textarea name="message" rows="6" required maxlength="1500"></textarea></label>
+   <input class="trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input type="hidden" name="type" value="contact">
+   <div class="wide actions"><button class="pill primary" type="submit">Send message</button></div>
+   <p class="wide hint" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section class="s reveal" id="newsletter">
+ <div class="wrap">
+  <div class="news">
+   <div><p class="eyebrow">06 · Newsletter</p><h2>Newsletter</h2><p>Notes on RISC-V verification, firmware and bring-up, sent to your inbox.</p></div>
+   <form id="newsform" method="post">
+    <label class="sr" for="newsmail">Your email</label>
+    <input id="newsmail" name="email" type="email" autocomplete="email" placeholder="Enter your email" required maxlength="120">
+    <input class="trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="type" value="newsletter">
+    <button class="pill primary" type="submit">Subscribe</button>
+    <p class="hint" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <div class="row">
+   <a href="mailto:mazizhaider@outlook.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3.2V18h18V7.2l-9 6.3zM4.2 6 12 11.5 19.8 6z"/></svg></a>
+   <a href="https://wa.me/923114654946" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+   <a href="https://www.linkedin.com/in/azizhaider/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+   <a href="https://github.com/iamazizhaider" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  </div>
+  <div class="legal"><span>© 2026 Aziz Haider</span><span><a href="index.html">Home</a> · <a href="blog/index.html">Blog</a></span></div>
+ </div>
+</footer>
+</body>
+</html>
