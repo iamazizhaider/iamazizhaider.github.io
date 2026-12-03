@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Sun never sits still. So our collector moved with it | Aziz Haider</title>
-<meta name="description" content="A solar concentrator that turns on two axes to keep facing the Sun. The story of my final year project, explained from scratch.">
+<title>The Sun never sits still. So our mirror moved with it | Aziz Haider</title>
+<meta name="description" content="A mirror on two axes, designed to keep sunlight on one spot. The story of my final year project, explained from scratch.">
 <link rel="canonical" href="https://iamazizhaider.github.io/blog/solar-sun-tracker.html">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,49 +23,50 @@
  </div>
 </nav>
 <article class="post" id="main">
- <h1>The Sun never sits still. So our collector moved with it</h1>
+ <h1>The Sun never sits still. So our mirror moved with it</h1>
  <p class="byline">By <a href="../index.html#about">Aziz Haider</a></p>
 
-<p class="intro-p">Point something at the Sun, go and make tea, and come back. You're already off target. The Sun looks still, but it never stops moving across the sky.</p>
+<p class="intro-p">Catch the sunlight in a mirror, aim the bright spot at a wall, go and make tea, and come back. The spot has wandered off. The Sun looks still, but it never stops moving across the sky.</p>
 
-<h2>Why that's a problem</h2>
-<p>A solar concentrator gathers sunlight from a wide area and sends it to a much smaller one, to make it more useful. It only does that well while it faces the Sun. Leave it fixed and it spends most of the day looking slightly the wrong way.</p>
+<h2>Why bother aiming sunlight?</h2>
+<p>Making charcoal the traditional way means burning extra wood just to get the heat. Our wider project asked whether concentrated sunlight could supply that heat instead. The tool for the job is a heliostat: a mirror that follows the Sun and keeps throwing its light onto one fixed target, called the receiver.</p>
 
 <h2>The idea</h2>
-<p>My final year project in Electrical Engineering at UET Lahore was a concentrator that moves by itself on two axes, left to right and up and down, to stay aligned with the Sun through the day.</p>
+<p>For my final year project in Electrical Engineering at UET Lahore, we built the control for a heliostat that moves on two axes: one motor turns the mirror and another tilts it.</p>
+<p>The mirror doesn't point straight at the Sun. Light bounces off it, so it has to face halfway between the Sun and the receiver.</p>
 
 <h2>System diagram</h2>
 <figure class="screen diagram">
  <svg viewBox="0 0 440 520" role="img" aria-labelledby="sunt">
-  <title id="sunt">A real-time clock tells the microcontroller the time. The microcontroller drives two stepper motors through motor drivers to turn the concentrator on two axes, shows its status on an LCD, and can be controlled from a phone over Wi-Fi.</title>
+  <title id="sunt">A phone sends location, date and time to the ESP32 over Wi-Fi, with a clock chip alongside. The ESP32 drives two stepper motors through motor drivers to turn and tilt the mirror, which reflects sunlight onto the receiver.</title>
   <defs><marker id="sunt-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
-  <g class="l"><path d="M110 70V98H170V124" marker-end="url(#sunt-tip)"/><path d="M330 70V98H270V124" marker-end="url(#sunt-tip)"/><text x="338" y="98">Wi-Fi</text><path d="M330 166H342" marker-end="url(#sunt-tip)"/><path d="M170 206V240H110V274" marker-end="url(#sunt-tip)"/><path d="M270 206V240H330V274" marker-end="url(#sunt-tip)"/><path d="M110 336V374" marker-end="url(#sunt-tip)"/><path d="M330 336V374" marker-end="url(#sunt-tip)"/><path d="M110 436V448H170V456" marker-end="url(#sunt-tip)"/><path d="M330 436V448H270V456" marker-end="url(#sunt-tip)"/></g>
-  <g class="u "><rect x="20" y="10" width="180" height="60" rx="8"/><text x="110" y="37">Clock</text><text x="110" y="55" class="n">what time is it?</text></g><g class="u "><rect x="240" y="10" width="180" height="60" rx="8"/><text x="330" y="37">Your phone</text><text x="330" y="55" class="n">remote control</text></g><g class="u mcu"><rect x="110" y="126" width="220" height="80" rx="8"/><text x="220" y="163">Microcontroller</text><text x="220" y="181" class="n">TM4C123, then ESP32</text></g><g class="u "><rect x="344" y="136" width="90" height="60" rx="8"/><text x="389" y="163">LCD</text><text x="389" y="181" class="n">status</text></g><g class="u "><rect x="20" y="276" width="180" height="60" rx="8"/><text x="110" y="303">Motor driver</text><text x="110" y="321" class="n">A4988</text></g><g class="u "><rect x="240" y="276" width="180" height="60" rx="8"/><text x="330" y="303">Motor driver</text><text x="330" y="321" class="n">A4988</text></g><g class="u "><rect x="20" y="376" width="180" height="60" rx="8"/><text x="110" y="403">Stepper motor</text><text x="110" y="421" class="n">left and right</text></g><g class="u "><rect x="240" y="376" width="180" height="60" rx="8"/><text x="330" y="403">Stepper motor</text><text x="330" y="421" class="n">up and down</text></g><g class="u "><rect x="110" y="458" width="220" height="54" rx="8"/><text x="220" y="482">Concentrator</text><text x="220" y="500" class="n">faces the Sun</text></g>
+  <g class="l"><path d="M110 70V98H170V124" marker-end="url(#sunt-tip)"/><path d="M330 70V98H270V124" marker-end="url(#sunt-tip)"/><path d="M170 206V240H110V274" marker-end="url(#sunt-tip)"/><path d="M270 206V240H330V274" marker-end="url(#sunt-tip)"/><path d="M110 336V374" marker-end="url(#sunt-tip)"/><path d="M330 336V374" marker-end="url(#sunt-tip)"/><path d="M110 436V448H170V456" marker-end="url(#sunt-tip)"/><path d="M330 436V448H270V456" marker-end="url(#sunt-tip)"/></g>
+  <g class="u "><rect x="20" y="10" width="180" height="60" rx="8"/><text x="110" y="37">Your phone</text><text x="110" y="55" class="n">over Wi-Fi</text></g><g class="u "><rect x="240" y="10" width="180" height="60" rx="8"/><text x="330" y="37">Clock</text><text x="330" y="55" class="n">keeps the time</text></g><g class="u mcu"><rect x="110" y="126" width="220" height="80" rx="8"/><text x="220" y="163">ESP32</text><text x="220" y="181" class="n">where is the Sun?</text></g><g class="u "><rect x="20" y="276" width="180" height="60" rx="8"/><text x="110" y="303">Motor driver</text><text x="110" y="321" class="n">A4988</text></g><g class="u "><rect x="240" y="276" width="180" height="60" rx="8"/><text x="330" y="303">Motor driver</text><text x="330" y="321" class="n">A4988</text></g><g class="u "><rect x="20" y="376" width="180" height="60" rx="8"/><text x="110" y="403">Stepper motor</text><text x="110" y="421" class="n">turns</text></g><g class="u "><rect x="240" y="376" width="180" height="60" rx="8"/><text x="330" y="403">Stepper motor</text><text x="330" y="421" class="n">tilts</text></g><g class="u "><rect x="110" y="458" width="220" height="54" rx="8"/><text x="220" y="482">Mirror</text><text x="220" y="500" class="n">light to the receiver</text></g>
  </svg>
 </figure>
 
-<h2>Knowing where to look</h2>
-<p>The Sun keeps a timetable. So the system has a real-time clock, a small chip that keeps track of the time, and a sun tracking algorithm that uses the time of day to decide how the motors should move.</p>
+<h2>Knowing where the Sun is</h2>
+<p>No camera is needed to find the Sun, because it keeps a timetable. Give the controller your location, the date and the time, and it can calculate sunrise, sunset and where the Sun is in the sky. From that and the receiver's position, it works out which way the mirror should face.</p>
 
 <h2>Moving in small, exact steps</h2>
-<p>An ordinary motor just spins. A stepper motor turns in small fixed steps, so the controller can say "move this many steps" and know how far it went. We used two, one for each direction.</p>
-<p>Counting steps only works if you know where you started. A homing mechanism brings both axes back to a known reference position, like returning to the first line before you count.</p>
+<p>An ordinary motor just spins. A stepper motor turns in small fixed steps, so the controller can say "move this many steps" and know how far to go. Gears and a technique called microstepping make each step smaller still.</p>
+<p>Counting steps only works if you know where you started. So at power-up each axis moves until it presses a small switch, and counts from there. This is called homing.</p>
 
 <h2>The parts, tested one at a time</h2>
-<p>Before parts can work together, each has to work alone. On the TM4C123 we brought them up one by one.</p>
+<p>Before parts can work together, each has to work alone. We started on a TM4C123 microcontroller and brought them up one by one.</p>
 <ul>
  <li><strong>Clock:</strong> a DS1307 chip, connected over I2C, a link that needs only two wires. The test program reads the date and time once a second.</li>
- <li><strong>Screen:</strong> a small two-line LCD on the same kind of link. It greets you with "Heliostat Controller", a heliostat being a mirror that follows the Sun.</li>
+ <li><strong>Screen:</strong> a small two-line LCD on the same kind of link. It greets you with "Heliostat Controller".</li>
  <li><strong>Buttons:</strong> Up, Down, Enter and Menu. Each press interrupts the processor, so it doesn't have to keep asking whether anyone pushed something.</li>
  <li><strong>Motors:</strong> each pulse sent to the A4988 driver moves the stepper motor one step.</li>
  <li><strong>GPS:</strong> a NEO-6M receiver sends lines of text, and the program picks out the time and location.</li>
 </ul>
 
 <h2>From a wired board to Wi-Fi</h2>
-<p>We started on a TM4C123 microcontroller and wrote our own drivers for serial communication, the clock and the screen. Then we switched to an ESP32, a chip with Wi-Fi built in, and added a web server, so the system could be controlled remotely.</p>
+<p>Then we switched to an ESP32, a chip with Wi-Fi built in. It serves its own web page, where you can send your location and time, see the mirror angles, stop the motors or send them home.</p>
 
 <h2>Your turn</h2>
-<p>Where else should a machine follow something on its own? <a href="../index.html#connect">Tell me your idea</a>, or look at the module code on <a href="https://github.com/iamazizhaider/Solar-Concentrator-Sun-Tracker">GitHub</a>.</p>
+<p>Where else should a machine follow something on its own? <a href="../index.html#connect">Tell me your idea</a>, or read the code on <a href="https://github.com/iamazizhaider/Solar-Concentrator-Sun-Tracker">GitHub</a>.</p>
 </article>
 <footer class="foot" id="contact">
  <div class="wrap">

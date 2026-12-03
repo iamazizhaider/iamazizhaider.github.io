@@ -135,17 +135,17 @@
   <article class="feature slide" aria-roledescription="slide" aria-label="2 of 4">
    <div class="ftext">
     <p class="eyebrow">Final year project · UET Lahore · 2023 to 2024</p>
-    <h3>Sun-Tracking <br>Solar Concentrator</h3>
-    <p>Dual-axis tracking with NEMA17 stepper motors, A4988 drivers and a clock-based sun tracking algorithm, plus homing for both axes. It started with custom TM4C123 drivers and moved to an ESP32 with an asynchronous web server.</p>
+    <h3>Sun-Tracking <br>Heliostat</h3>
+    <p>A dual-axis mirror designed to reflect sunlight onto a fixed receiver. The ESP32 controller calculates the Sun's position, drives stepper motors through A4988 drivers, homes on limit switches and serves a web interface. An earlier version ran on a TM4C123.</p>
     <ul class="tags"><li>TM4C123</li><li>ESP32</li><li>Stepper motors</li><li>I2C</li><li>Web server</li></ul>
     <a class="pill primary" href="https://github.com/iamazizhaider/Solar-Concentrator-Sun-Tracker">View on GitHub →</a>
    </div>
    <figure class="screen dp diagram">
  <svg viewBox="0 0 440 330" role="img" aria-labelledby="sunp">
-  <title id="sunp">A clock and a phone feed the microcontroller, which drives two stepper motors and an LCD</title>
+  <title id="sunp">A phone and a clock feed the ESP32, which drives two stepper motors that turn the mirror</title>
   <defs><marker id="sunp-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
   <g class="l"><path d="M110 70V96H170V122" marker-end="url(#sunp-tip)"/><path d="M330 70V96H270V122" marker-end="url(#sunp-tip)"/><path d="M170 198V226H110V250" marker-end="url(#sunp-tip)"/><path d="M270 198V226H330V250" marker-end="url(#sunp-tip)"/></g>
-  <g class="u "><rect x="20" y="10" width="180" height="60" rx="8"/><text x="110" y="37">Clock</text><text x="110" y="55" class="n">time of day</text></g><g class="u "><rect x="240" y="10" width="180" height="60" rx="8"/><text x="330" y="37">Phone</text><text x="330" y="55" class="n">over Wi-Fi</text></g><g class="u mcu"><rect x="110" y="124" width="220" height="74" rx="8"/><text x="220" y="158">Microcontroller</text><text x="220" y="176" class="n">TM4C123, ESP32</text></g><g class="u "><rect x="20" y="252" width="180" height="62" rx="8"/><text x="110" y="280">Motor 1</text><text x="110" y="298" class="n">left and right</text></g><g class="u "><rect x="240" y="252" width="180" height="62" rx="8"/><text x="330" y="280">Motor 2</text><text x="330" y="298" class="n">up and down</text></g>
+  <g class="u "><rect x="20" y="10" width="180" height="60" rx="8"/><text x="110" y="37">Phone</text><text x="110" y="55" class="n">location, time</text></g><g class="u "><rect x="240" y="10" width="180" height="60" rx="8"/><text x="330" y="37">Clock</text><text x="330" y="55" class="n">DS1307</text></g><g class="u mcu"><rect x="110" y="124" width="220" height="74" rx="8"/><text x="220" y="158">ESP32</text><text x="220" y="176" class="n">finds the Sun</text></g><g class="u "><rect x="20" y="252" width="180" height="62" rx="8"/><text x="110" y="280">Motor 1</text><text x="110" y="298" class="n">turns the mirror</text></g><g class="u "><rect x="240" y="252" width="180" height="62" rx="8"/><text x="330" y="280">Motor 2</text><text x="330" y="298" class="n">tilts the mirror</text></g>
  </svg>
 </figure>
   </article>
